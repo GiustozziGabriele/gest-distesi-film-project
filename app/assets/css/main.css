@@ -1,0 +1,190 @@
+/* ==========================================================================
+   DISTESI FILM PROJECT — Design tokens (Tailwind CSS 4)
+   "Portiamo il cinema dove serve" · dal 23.02.2024
+   ========================================================================== */
+
+/* Font: caricati da Google Fonts. In alternativa usa il modulo @nuxt/fonts
+   e cancella questa riga: rileva da solo le famiglie usate qui sotto. */
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
+
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   TEMA
+   Ogni variabile --color-* diventa una classe: bg-rosso-600, text-ocra-400,
+   border-crema-200, ecc. Le opacità funzionano: bg-rosso/80, text-nero/60.
+   -------------------------------------------------------------------------- */
+@theme {
+  /* ---- Font ---- */
+  --font-display: "Anton", Impact, sans-serif;        /* titoli: font-display */
+  --font-sans: "Inter Tight", system-ui, sans-serif;  /* UI e body (default) */
+  --font-serif: "Instrument Serif", Georgia, serif;   /* narrativa: font-serif */
+
+  /* ---- Colori del logo (valori esatti) ---- */
+  --color-distesi-rosso: #CC1515;
+  --color-distesi-ocra: #E79F00;
+
+  /* ---- Ruoli semantici: usa questi nei componenti ---- */
+  --color-crema: #F3EBDD;   /* sfondo base */
+  --color-carta: #E9DEC9;   /* sfondo sezioni alternate */
+  --color-nero: #141210;    /* testo, sezioni scure */
+  --color-notte: #161C27;   /* sezioni serali (prossima proiezione) */
+  --color-rosso: #CC1515;   /* accent primario = rosso logo */
+  --color-ocra: #E79F00;    /* accent secondario = ocra logo */
+  --color-oliva: #4A5233;   /* secondario naturale (parchi, territorio) */
+  --color-muted: #6B6358;   /* testo secondario su crema */
+
+  /* ---- Scala Rosso (600 = logo) ---- */
+  --color-rosso-50: #FFF2F0;
+  --color-rosso-100: #FFE0DB;
+  --color-rosso-200: #FEC4BB;
+  --color-rosso-300: #FD9D90;
+  --color-rosso-400: #F76C5E;
+  --color-rosso-500: #E2493D;
+  --color-rosso-600: #CC1515;
+  --color-rosso-700: #A60A0C;
+  --color-rosso-800: #820002;
+  --color-rosso-900: #5C0203;
+  --color-rosso-950: #3C0000;
+
+  /* ---- Scala Ocra (400 = logo) ---- */
+  --color-ocra-50: #FFF3E3;
+  --color-ocra-100: #FFE3BD;
+  --color-ocra-200: #FECA7D;
+  --color-ocra-300: #F5B53A;
+  --color-ocra-400: #E79F00;
+  --color-ocra-500: #B17A08;
+  --color-ocra-600: #92650D;
+  --color-ocra-700: #764F00;
+  --color-ocra-800: #5A3B00;
+  --color-ocra-900: #402800;
+  --color-ocra-950: #281700;
+
+  /* ---- Scala Oliva (800 ≈ oliva base) ---- */
+  --color-oliva-50: #F3F7E9;
+  --color-oliva-100: #E6EADA;
+  --color-oliva-200: #D2D7C5;
+  --color-oliva-300: #B8BEA9;
+  --color-oliva-400: #9BA28A;
+  --color-oliva-500: #838A70;
+  --color-oliva-600: #6B7357;
+  --color-oliva-700: #545C3E;
+  --color-oliva-800: #4A5233;
+  --color-oliva-900: #2B3118;
+  --color-oliva-950: #181D07;
+
+  /* ---- Neutri caldi (crema → nero), al posto dei grigi freddi ---- */
+  --color-crema-50: #FCF4E6;
+  --color-crema-100: #F3EBDD;
+  --color-crema-200: #DBD3C5;
+  --color-crema-300: #C1BAAC;
+  --color-crema-400: #A59D90;
+  --color-crema-500: #8C8579;
+  --color-crema-600: #756E61;
+  --color-crema-700: #5E574B;
+  --color-crema-800: #484136;
+  --color-crema-900: #332D22;
+  --color-crema-950: #1F1A10;
+
+  /* ---- Niente angoli arrotondati da app: tutto a spigolo vivo ---- */
+  --radius-none: 0;
+
+  /* ---- Animazione nastro di testo ---- */
+  --animate-marquee: marquee 30s linear infinite;
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+
+/* --------------------------------------------------------------------------
+   PALETTE ALTERNATIVE
+   Mettendo data-palette sul <html> si ricolora tutto il sito senza toccare
+   i componenti, perché le classi usano i ruoli semantici (bg-rosso, ecc.).
+   -------------------------------------------------------------------------- */
+
+/* B · Terracotta — più calda e terrosa, meno "festival" */
+[data-palette="terracotta"] {
+  --color-crema: #F1E6D2;
+  --color-carta: #E6D6BA;
+  --color-nero: #1E1A17;
+  --color-notte: #2A1F1A;
+  --color-rosso: #B8532F;
+  --color-ocra: #D9B36A;
+  --color-oliva: #2F4A3A;
+  --color-muted: #6E604F;
+}
+
+/* C · Notte d'agosto — base scura, per un sito più serale e cinematografico */
+[data-palette="notte"] {
+  --color-crema: #EFE8DA;
+  --color-carta: #E3D9C6;
+  --color-nero: #0F1622;
+  --color-notte: #0B111B;
+  --color-rosso: #E8572A;
+  --color-ocra: #F2C14E;
+  --color-oliva: #5B6B4A;
+  --color-muted: #5F6470;
+}
+
+/* D · Solo logo — rosso e ocra Distesi su bianco caldo, nessun verde */
+[data-palette="logo"] {
+  --color-crema: #FFFBF4;
+  --color-carta: #FBEFD9;
+  --color-nero: #1A1414;
+  --color-notte: #3C0000;
+  --color-rosso: #CC1515;
+  --color-ocra: #E79F00;
+  --color-oliva: #A60A0C;
+  --color-muted: #6B5C55;
+}
+
+/* --------------------------------------------------------------------------
+   BASE
+   -------------------------------------------------------------------------- */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-crema text-nero font-sans antialiased;
+  }
+  ::selection { @apply bg-rosso text-crema; }
+}
+
+/* --------------------------------------------------------------------------
+   UTILITY DEL BRAND
+   -------------------------------------------------------------------------- */
+/* Grana pellicola sopra le foto: aggiungi "grain" al contenitore */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Etichetta maiuscola spaziata (date, luoghi, kicker) */
+@utility label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Titolo display gigante */
+@utility headline {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.86;
+}
+
+/* Bordi a biglietto (taglio a semicerchio ai lati) */
+@utility ticket-edge {
+  mask:
+    radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
