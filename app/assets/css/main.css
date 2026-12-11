@@ -142,7 +142,7 @@
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply bg-crema text-nero font-sans antialiased;
+    @apply bg-stone-50 text-nero font-sans antialiased;
   }
   ::selection { @apply bg-rosso text-crema; }
 }
