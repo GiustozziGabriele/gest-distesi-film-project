@@ -1,9 +1,8 @@
 <script setup lang="ts">
     definePageMeta({ layout: 'private' })
-    useHead({ title: 'Eventi' })
+    useHead({ title: 'Eventi · Distesi Film Project' })
 
     import { events } from '~/data/events';
-    import type { Event } from '~/data/events';
 
 </script>
 

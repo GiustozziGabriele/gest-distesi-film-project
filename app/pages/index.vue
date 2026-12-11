@@ -1,6 +1,6 @@
 <script setup lang="ts">
     definePageMeta({ layout: 'private' })
-    useHead({ title: 'Dashboard' })
+    useHead({ title: 'Dashboard · Distesi Film Project' })
 </script>
 
 <template>
